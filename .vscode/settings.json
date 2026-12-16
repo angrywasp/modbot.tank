@@ -3,7 +3,6 @@
         "refs.h": "c"
     },
     "editor.minimap.enabled": false,
-    //"editor.fontFamily": "'Ubuntu Mono', monospace",
     "explorer.openEditors.visible": 1,
     "editor.tabSize": 4,
     "editor.insertSpaces": true,

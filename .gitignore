@@ -12,5 +12,9 @@ hardware/**/**/fp-info-cache
 hardware/**/**/sym-lib-table
 hardware/**/**/*.kicad_sch.lck
 hardware/**/**/*.kicad_prl
+hardware/**/**/*-backups
 hardware/**/**/fp-info-cache
 Kicad/**/**/*.bak
+hardware/**/jlcpcb
+hardware/**/*.csv
+models/OldVersions

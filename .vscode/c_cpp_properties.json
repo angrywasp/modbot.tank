@@ -6,7 +6,8 @@
                 "${workspaceFolder}/**",
                 "${env:PROPGCC}/include/**",
                 "${env:PROPGCC}/propeller-elf/include/**",
-                "${workspaceFolder}/External/ModBot/Src/**"
+                "${workspaceFolder}/External/ModBot/Src/**",
+                "${workspaceFolder}/External/ModBot/Src/lib/**"
             ],
             "defines": [
                 "_DEBUG",

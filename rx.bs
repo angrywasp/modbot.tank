@@ -1,0 +1,14 @@
+rem | exec so the build process occurs locally to the build script and doesn't break anything
+rem exec("bsi", "External/Modbot/make.bs --run clean()")
+rem exec("bsi", "External/Modbot/make.bs --run buildFramework()")
+
+include "External/Modbot/make.bs"
+
+includeDirectories = fmt("{0} -I {1}", includeDirectories, dir + "/External/ModBot/Src/lib")
+
+print includeDirectories
+print includeLibs
+
+rem dir = env("BSI_SOURCE_DIR")
+
+build("rx")
