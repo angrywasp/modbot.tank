@@ -11,8 +11,8 @@
 static byte *rf_addr = (byte *)"pbot";
 static byte channel = 113;
 
-#define OLED_SCL 9
-#define OLED_SDA 8
+#define OLED_SCL 2
+#define OLED_SDA 3
 
 #define BATTERY_PORT ad7812_A8
 
@@ -38,8 +38,6 @@ static void _display_text(ssd1306_context_t* oled, ushort y, char* str)
 static nrf_context_t *_init_transmitter()
 {
     nrf_context_t *tx = nrf_init(NRF_MOSI, NRF_MISO, NRF_CLK, NRF_CS, NRF_CE);
-
-    char output[21] = {0};
 
     byte a = nrf_set_primary_mode(tx, 0);
     byte b = nrf_enable_rx_pipes(tx, 0x00001);

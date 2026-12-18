@@ -1,4 +1,4 @@
-#include "./tx.h"
+#include "tx.h"
 
 #define JOYSTICK_RANGE 105
 
@@ -48,6 +48,10 @@ int main()
     printf("Initializing display\n");
 
     oled = ssd1306_init(SSD1306_GEOMETRY_128_32, OLED_SCL, OLED_SDA);
+    //flip the display horizontally and vertically
+    ssd1306_cmd(oled, 0x00);
+    ssd1306_cmd(oled, 0xA1);
+    ssd1306_cmd(oled, 0xC8);
     memset(oled->buffer, 0x00, oled->buffer_size);
     printf(ssd1306_detect(oled) ? "OLED found\n" : "OLED not found\n");
     ssd1306_clear(oled);
@@ -62,7 +66,7 @@ int main()
     printf("Initializing PSU\n");
     psu = psu_init(22000, 47000, 3.3f, 2.75f, 4.2f);
 
-    printf("%d %d %f %f %f\n", psu->adc_min, psu->adc_max, psu->battery_min_voltage, psu->battery_max_voltage, psu->vref);
+    printf("%d %d %f %f %f\n", psu->adc_min, psu->adc_max, (double)psu->battery_min_voltage, (double)psu->battery_max_voltage, (double)psu->vref);
 
     printf("Stating IO cog\n");
     cog_run(cog_io, 128);
@@ -71,6 +75,7 @@ int main()
     pause(1000);
 
     printf("Initializing main loop\n");
+
     while (true)
     {
         if (batt->value->newValueReady && batt->value->changed)
@@ -78,8 +83,10 @@ int main()
             sprintf(print_out, "%d%%", batt->value->lastVal);
             ssd1306_clear(oled);
             ssd1306_txt(oled, 0, 0, "Battery:");
-            ssd1306_txt(oled, 128 - (strlen(print_out) * 7), 0, print_out);
+            ssd1306_txt(oled, 124 - (strlen(print_out) * 7), 0, print_out);
             ssd1306_display(oled);
+
+            printf("%d\n", batt->value->lastVal);
 
             batt->value->newValueReady = false;
         }
