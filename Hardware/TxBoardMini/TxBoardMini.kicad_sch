@@ -8557,7 +8557,7 @@
 				)
 			)
 		)
-		(property "Value" "AMS1117-3.3"
+		(property "Value" "AMS1117-3.3 or LDL1117S33R"
 			(at 73.66 41.8846 0)
 			(show_name no)
 			(do_not_autoplace no)
