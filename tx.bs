@@ -1,21 +1,4 @@
-const frameworkDir = env("BSI_SOURCE_DIR") + "/External/ModBot"
-env("MODBOT_FRAMEWORK_DIR", frameworkDir)
-
-if exists("./build") == 0 then
-    print "Building Modbot framework"
-    exec("bsi", "External/Modbot/make.bs --run clean()")
-    exec("bsi", "External/Modbot/make.bs --run buildFramework()")
-    mvdir("External/ModBot/build", "build")
-else
-    print "Modbot framework exists. Skipping build..."
-endif
-
-env("MODBOT_FRAMEWORK_DIR", env("BSI_SOURCE_DIR"))
-
-include "External/Modbot/make.bs"
-
-includeDirectories = fmt("{0} -I {1}", includeDirectories, dir + "/Src/lib")
-includeDirectories = fmt("{0} -I {1}", includeDirectories, frameworkDir + "/Src/lib")
+include "./common.bs"
 
 build("tx")
 run("tx")
