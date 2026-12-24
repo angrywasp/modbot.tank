@@ -1,4 +1,6 @@
 include "./common.bs"
 
+env("PORT", "COM3")
+
 build("tx")
-run("tx")
+install("tx")

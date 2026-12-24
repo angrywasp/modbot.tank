@@ -42,9 +42,9 @@ static byte channel = 113;
 #define NRF_CS 17
 #define NRF_CE 19
 #define NRF_PAYLOAD_SIZE 8
+
 #define JOYSTICK_RANGE 105
 
-mcu_context_t *mcu;
 ssd1306_context_t *oled;
 nrf_context_t *nrf;
 psu_context_t * psu;
@@ -60,21 +60,12 @@ static void _display_text(ssd1306_context_t* oled, ushort y, char* str)
 static nrf_context_t *_init_transmitter()
 {
     nrf_context_t *tx = nrf_init(NRF_MOSI, NRF_MISO, NRF_CLK, NRF_CS, NRF_CE);
-    /*nrf_set_primary_mode(tx, 0);
-    nrf_enable_rx_pipes(tx, 0x00001);
-    nrf_set_shockburst(tx, 1);
-    nrf_set_payload_width(tx, 0, NRF_PAYLOAD_SIZE);
-    nrf_set_transmitter_power(tx, 0);
-    nrf_set_data_rate(tx, 0);
-    nrf_set_rf_channel(tx, channel);
-    nrf_write_rx_pipe_address(tx, 0, rf_addr);
-    nrf_write_tx_pipe_address(tx, rf_addr);*/
 
-    pause(1);
-
+    pause (1);
+    
     byte a = nrf_set_primary_mode(tx, 0);
     byte b = nrf_enable_rx_pipes(tx, 0x00001);
-    byte c = nrf_set_shockburst(tx, 1);
+    byte c = nrf_set_shockburst(tx, 0);
     byte d = nrf_set_payload_width(tx, 0, NRF_PAYLOAD_SIZE);
     byte e = nrf_set_transmitter_power(tx, 0);
     byte f = nrf_set_data_rate(tx, 0);
@@ -82,12 +73,12 @@ static nrf_context_t *_init_transmitter()
     byte h = nrf_write_rx_pipe_address(tx, 0, rf_addr);
     byte i = nrf_write_tx_pipe_address(tx, rf_addr);
 
-    printf("TX Initialized: %02x%02x%02x%02x%02x%02x%02x%02x%02x\n", a, b, c, d, e, f, g, h, i);
+    printf("NRF Initialized: %02x%02x%02x%02x%02x%02x%02x%02x%02x\n", a, b, c, d, e, f, g, h, i);
 
-    hi(tx->ce);
     pause(1);
 
     return tx;
 }
 
 void cog_io();
+void cog_switch();

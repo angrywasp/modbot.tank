@@ -37,7 +37,7 @@ void cog_io()
     }
 }
 
-cog_switch()
+void cog_switch()
 {
     while (true)
     {
@@ -48,6 +48,8 @@ cog_switch()
 
 int main()
 {
+    pause(1000);
+
     sbyte *tx_dat = (sbyte *)malloc(NRF_PAYLOAD_SIZE);
     memset(tx_dat, 0x00, NRF_PAYLOAD_SIZE);
 
@@ -63,18 +65,13 @@ int main()
     ssd1306_txt(oled, 0, 16, "Starting up...");
     ssd1306_display(oled);
 
-    printf("Initializing transmitter\n");
-
     nrf = _init_transmitter();
     psu = psu_init(22000, 47000, 3.3f, 2.75f, 4.2f);
 
-    cog_run(cog_io, 128);
-    cog_run(cog_switch, 128);
+    cog_run(cog_io, 512);
+    cog_run(cog_switch, 512);
 
-    printf("resting...\n");
     pause(1000);
-
-    printf("Initializing main loop\n");
 
     while (true)
     {
@@ -91,40 +88,33 @@ int main()
 
         if (rx->value->newValueReady && rx->value->changed)
         {
-            printf("rx: %d\n", rx->value->lastVal);
+            //printf("rx: %d\n", rx->value->lastVal);
             tx_dat[0] = (sbyte)rx->value->lastVal;
             rx->value->newValueReady = false;
         }
 
         if (ry->value->newValueReady && ry->value->changed)
         {
-            printf("ry: %d\n", ry->value->lastVal);
+           //printf("ry: %d\n", ry->value->lastVal);
             tx_dat[1] = (sbyte)ry->value->lastVal;
             ry->value->newValueReady = false;
         }
 
         if (lx->value->newValueReady && lx->value->changed)
         {
-            printf("lx: %d\n", lx->value->lastVal);
+            //printf("lx: %d\n", lx->value->lastVal);
             tx_dat[2] = (sbyte)lx->value->lastVal;
             lx->value->newValueReady = false;
         }
 
         if (ly->value->newValueReady && ly->value->changed)
         {
-            printf("ly: %d\n", ly->value->lastVal);
+            //printf("ly: %d\n", ly->value->lastVal);
             tx_dat[3] = (sbyte)ly->value->lastVal;
             ly->value->newValueReady = false;
         }
 
-        //todo: get switch states and fill remaining tx_dat buffer
-
         nrf_transmit(nrf, tx_dat, NRF_PAYLOAD_SIZE);
-
-        //if (nrf_status_tx_data_sent(nrf))
-        //    printf("--> 0x%02x%02x%02x%02x\n", tx_dat[0], tx_dat[1], tx_dat[2], tx_dat[3]);
-        //else
-            //todo: illuminate one of our status LEDs. Make it red to be super scary
-        //    printf("Data not sent\n");
+        pause(20);
     }
 }
